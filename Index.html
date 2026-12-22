@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BioSafe | Waste Bin Identification</title>
+<style>
+:root{--navy:#102a43;--teal:#087f8c;--ink:#243b53;--muted:#627d98;--paper:#f4f8fa;--line:#d9e5ec}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.55 Arial,sans-serif;color:var(--ink)}header{background:white;border-bottom:1px solid var(--line)}.nav{max-width:1100px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-weight:800;font-size:1.35rem;color:var(--navy)}.brand span{color:var(--teal)}nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem}
+.hero{background:linear-gradient(120deg,#102a43,#087f8c);color:white;padding:55px 20px}.wrap{max-width:1100px;margin:auto}.eyebrow{color:#b9f2e9;text-transform:uppercase;letter-spacing:2px;font-weight:bold;font-size:.78rem}.hero h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.1;margin:12px 0}.hero p{max-width:750px;color:#e1f2f4}
+main{max-width:1100px;margin:auto;padding:30px 20px}.section{margin:20px 0 42px;scroll-margin-top:20px}h2{color:var(--navy);margin:0 0 8px;font-size:1.8rem}.muted{color:var(--muted);margin-top:0}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:21px;box-shadow:0 5px 18px #102a4308}.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}label{display:block;font-weight:700;margin:12px 0 5px;font-size:.93rem}input,select{width:100%;padding:12px;border:1px solid #bdcdd8;border-radius:9px;font:inherit;background:white;color:var(--ink)}button{border:0;border-radius:9px;padding:12px 17px;background:var(--teal);color:white;font-weight:700;font-size:1rem;cursor:pointer;margin:12px 7px 0 0}button:hover{background:#066b76}.secondary{background:#e8f2f5;color:var(--navy)}.preview{display:none;width:100%;max-height:250px;object-fit:contain;margin-top:12px;background:#f2f6f8;border-radius:10px}.result{display:none;margin-top:17px;padding:19px;border-radius:12px;border:1px solid #bfe2dc;background:#eefaf7}.result.show{display:block}.binrow{display:flex;align-items:center;gap:18px;margin:16px 0}.binbox{width:112px;height:128px;border-radius:16px 16px 22px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#263746;font-weight:900;border:3px solid #0002;flex-shrink:0;box-shadow:inset 0 8px #ffffff55,0 6px 12px #102a4320}.binbox:before{content:'';width:122px;height:13px;border-radius:7px;background:inherit;border:2px solid #0002;margin-top:-18px}.binbox strong{font-size:1.05rem}.binbox small{font-size:.72rem}.binbox.yellow{background:#f1cf3b}.binbox.red{background:#dc5555;color:white}.binbox.whitebin{background:#f2f4f5}.binbox.blue{background:#397cc6;color:white}.binbox.general{background:#dff1e4}.binbox.warning{background:#fff0d8;color:#704b00}.bin-details h3{font-size:1.45rem;margin:5px 0;color:#102a43}.bin-details .bin-name{font-size:1.1rem;font-weight:800}.result-actions{display:flex;gap:8px;flex-wrap:wrap}.statusline{font-size:.85rem;color:#486581;margin-top:6px}.suggestions{font-size:.85rem;color:#486581;margin-top:6px}.yellow{background:#f1cf3b}.red{background:#dc5555;color:white}.whitebin{background:#f2f4f5}.blue{background:#397cc6;color:white}.general{background:#dff1e4}.warning{background:#fff0d8}.pill{display:inline-block;border-radius:20px;padding:4px 10px;font-size:.82rem;font-weight:800}.notice{background:#fff7df;border-left:4px solid #d9ad2e;padding:14px 16px;border-radius:7px;margin-top:15px}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tile{background:white;border:1px solid var(--line);border-radius:12px;padding:15px}.swatch{height:12px;border-radius:8px;margin-bottom:10px}.tile h3{margin:0;color:var(--navy)}.tile p{font-size:.88rem;color:var(--muted);margin-bottom:0}.history{width:100%;border-collapse:collapse;font-size:.9rem}.history th,.history td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.history th{background:#f1f7f9;color:var(--navy)}.tablewrap{overflow-x:auto}footer{background:var(--navy);color:#dceaf0;text-align:center;padding:25px 18px;font-size:.9rem}
+@media(max-width:700px){.nav{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header><div class="nav"><div class="brand">♻ Bio<span>Safe</span></div><nav><a href="#identify">Identify waste</a><a href="#guide">Bin guide</a><a href="#history">Recent results</a><a href="#about">About</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">Smart hospital waste segregation</div><h1>Know the waste. Choose the right bin.</h1><p>Enter the waste item or upload a photo, and BioSafe will provide a bin-category suggestion with handling guidance. The system is designed to support staff decisions—not replace hospital rules or trained review.</p></div></section>
+<main>
+<section class="section" id="identify"><h2>Waste identification assistant</h2><p class="muted">Choose an item from the list or type its name, then press “Identify correct bin”. BioSafe will show a large colour-coded bin recommendation. A photo can be attached for staff reference; automatic photo recognition requires a separately connected AI model.</p>
+<div class="grid">
+<div class="panel"><h3 style="margin-top:0;color:#102a43">1. Add waste information</h3>
+<label for="photo">Upload or take a photo (optional)</label><input type="file" id="photo" accept="image/*" capture="environment"><img class="preview" id="preview" alt="Waste photo preview">
+<label for="item">Select a waste item</label><select id="item"><option value="">Choose a waste item</option><option value="soiled">Blood-stained dressing / cotton</option><option value="plastic">Contaminated recyclable plastic tubing / IV set</option><option value="sharp">Used needle or metal sharp</option><option value="glass">Specified contaminated glassware</option><option value="anatomical">Human anatomical waste</option><option value="medicine">Expired / discarded medicine</option><option value="chemical">Chemical waste</option><option value="food">Ordinary food scraps</option><option value="paper">Clean office paper / packaging</option><option value="unknown">Other / not sure</option></select>
+<label for="description">Or type the waste name</label><input id="description" list="wasteSuggestions" placeholder="e.g. used needle, blood stained cotton, IV tube"><datalist id="wasteSuggestions"><option value="Used needle"><option value="Blood stained cotton"><option value="Soiled dressing"><option value="IV tube"><option value="Contaminated gloves"><option value="Empty glass medicine vial"><option value="Human anatomical waste"><option value="Expired medicine"><option value="Food waste"><option value="Clean paper"></datalist><div class="suggestions">Tip: type a common item name. BioSafe will match it to a suggested bin category.</div>
+<label for="department">Where was it generated?</label><select id="department"><option>ICU</option><option>Emergency / Casualty</option><option>Operation Theatre</option><option>OPD</option><option>Laboratory</option><option>Patient Ward</option><option>Pharmacy</option><option>Radiology</option><option>Kitchen / Canteen</option><option>Other</option></select>
+<label for="room">Room / area (optional)</label><input id="room" placeholder="e.g. ICU Bed 04">
+<label for="quantity">Quantity</label><input id="quantity" type="number" min="1" value="1">
+<button type="button" id="identifyBtn">Identify correct bin</button><button type="button" class="secondary" id="clearBtn">Clear</button>
+</div>
+<div class="panel"><h3 style="margin-top:0;color:#102a43">2. Bin recommendation</h3><div id="emptyState" class="muted">Your result will appear here after you identify a waste item.</div><div id="result" class="result" aria-live="polite"></div>
+<div class="notice"><b>Important:</b> Never rely on a photo alone to classify biomedical waste. If the item is uncertain, choose “Other / not sure” and contact the hospital's biomedical waste officer. Follow the latest applicable rules and the hospital's approved segregation chart.</div>
+</div></div></section>
+<section class="section" id="guide"><h2>Colour-coded bin guide</h2><p class="muted">India's Biomedical Waste Management Rules specify four main biomedical waste colour categories. Exact classification depends on the item and applicable schedule.</p>
+<div class="tiles">
+<div class="tile"><div class="swatch" style="background:#f1cf3b"></div><h3>Yellow bin</h3><p>Examples: human anatomical waste, soiled waste and specified discarded medicines or chemical waste.</p></div>
+<div class="tile"><div class="swatch" style="background:#dc5555"></div><h3>Red bin</h3><p>Specified contaminated recyclable plastic waste, such as eligible tubing, IV sets and gloves.</p></div>
+<div class="tile"><div class="swatch" style="background:#f2f4f5;border:1px solid #9eabb5"></div><h3>White (translucent)</h3><p>Waste sharps including metals, in the prescribed puncture-proof, leak-proof and tamper-proof container.</p></div>
+<div class="tile"><div class="swatch" style="background:#397cc6"></div><h3>Blue bin</h3><p>Specified contaminated glassware and metallic body implants in prescribed containers.</p></div>
+</div>
+<div class="notice">Ordinary food scraps and clean office paper are generally managed as general waste, not biomedical waste. Medicines, chemicals and special waste streams may require specific handling. Do not put uncertain waste into a bin based on a guess.</div>
+</section>
+<section class="section" id="history"><h2>Recent identification results</h2><p class="muted">A simple session log of the recommendations made on this page.</p><div class="panel tablewrap" style="padding:0"><table class="history"><thead><tr><th>Item</th><th>Department / area</th><th>Suggested bin</th><th>Quantity</th></tr></thead><tbody id="historyRows"><tr><td colspan="4" style="text-align:center;color:#627d98">No results yet.</td></tr></tbody></table></div></section>
+<section class="section" id="about"><h2>How to make photo identification automatic</h2><div class="panel"><p>The current website uses a rule-based item catalogue: staff select an item or type its name, and BioSafe matches it to a segregation suggestion. Photo upload is available as a reference, but it does not independently analyse the image.</p><p>To add real photo recognition, connect a trained image-classification model through a secure backend. The model should return a suggested item label and confidence score; a trained staff member must confirm the classification before any disposal decision.</p><p><b>Suggested technology:</b> HTML/CSS/JavaScript frontend, Python Flask or Node.js backend, MySQL/Firebase database, and a validated image model. Keep staff access controls, audit logs and approved hospital waste rules.</p></div></section>
+<section class="section"><h2>Official references</h2><ul><li><a href="https://mpcb.gov.in/en/waste-management/biomedical-waste" target="_blank" rel="noopener">Maharashtra Pollution Control Board — Biomedical Waste</a></li><li><a href="https://cpcb.nic.in/bio-medical-waste-rules/" target="_blank" rel="noopener">Central Pollution Control Board — Biomedical Waste Rules</a></li></ul></section>
+</main>
+<footer><b>BioSafe — Smart Hospital Waste Segregation</b><br>Educational college-project prototype. Not a substitute for official regulations, professional training or hospital-approved procedures.</footer>
+<script>
+// Small DOM helper used by all form controls and result panels.
+const $ = id => document.getElementById(id);
+const catalogue={
+soiled:{name:'Blood-stained dressing / cotton',bin:'Yellow',cls:'yellow',why:'Soiled waste is generally placed in the yellow category, subject to the applicable rules and hospital protocol.'},
+plastic:{name:'Contaminated recyclable plastic tubing / IV set',bin:'Red',cls:'red',why:'Eligible contaminated recyclable plastic waste is generally placed in the red category. Confirm the exact item is included in the applicable schedule.'},
+sharp:{name:'Used needle or metal sharp',bin:'White (translucent)',cls:'white',why:'Waste sharps including metals go in the prescribed puncture-proof, leak-proof and tamper-proof white container. Never recap or sort sharps by hand.'},
+glass:{name:'Specified contaminated glassware',bin:'Blue',cls:'blue',why:'Specified contaminated glassware is generally placed in the blue category using the prescribed container.'},
+anatomical:{name:'Human anatomical waste',bin:'Yellow',cls:'yellow',why:'Human anatomical waste is generally in the yellow category and must be handled by trained staff under approved procedures.'},
+medicine:{name:'Expired / discarded medicine',bin:'Specific pharmaceutical waste procedure',cls:'warning',why:'The correct route depends on medicine type and applicable rules. Follow pharmacy and biomedical waste officer instructions; never put medicines in ordinary waste.'},
+chemical:{name:'Chemical waste',bin:'Special handling required',cls:'warning',why:'Chemical waste may require a specific treatment/disposal route. Do not assign it to a general bin using this simple guide.'},
+food:{name:'Ordinary food scraps',bin:'General waste stream',cls:'general',why:'Ordinary food waste is generally non-biomedical waste. Follow the hospital’s municipal or organic-waste procedure.'},
+paper:{name:'Clean office paper / packaging',bin:'General recyclable stream',cls:'general',why:'Clean, non-contaminated paper and packaging generally go through the appropriate general recycling stream.'},
+unknown:{name:'Unidentified / uncertain item',bin:'Do not guess',cls:'warning',why:'Do not guess the bin. Ask the hospital biomedical waste officer or trained supervisor to classify it using the current official chart.'}
+};
+let log=[];
+// Use JavaScript event listeners instead of inline handlers for better compatibility.
+$('identifyBtn').addEventListener('click', identify);
+$('clearBtn').addEventListener('click', resetForm);
+$('photo').addEventListener('change',e=>{const f=e.target.files[0],p=$('preview');if(!f){p.style.display='none';return}p.src=URL.createObjectURL(f);p.style.display='block'});
+function identify(){
+ const key=$('item').value,rawDesc=$('description').value.trim(),desc=rawDesc.toLowerCase().replace(/[–—]/g,'-').replace(/\s+/g,' '),dept=$('department').value,room=$('room').value.trim(),qty=Number($('quantity').value);
+ let k=key;
+ // A typed description takes priority over the dropdown selection.
+ if(desc){
+  const rules=[
+   ['sharp',/\b(used needle|needle|syringe with needle|scalpel blade|razor blade|lancet|metal sharp|sharp waste|injection needle|syringe needle|blade|stitching needle)\b/],
+   ['anatomical',/\b(human tissue|human organ|placenta|anatomical waste|body part|human anatomical)\b/],
+   ['soiled',/\b(blood.?stained|blood soaked|soiled dressing|soiled cotton|used bandage|gauze|cotton dressing|blood.?soaked cotton|contaminated swab|used cotton|bandage|wound dressing)\b/],
+   ['plastic',/\b(iv set|iv tube|intravenous set|plastic tubing|catheter|urine bag|contaminated gloves|used gloves|disposable plastic|plastic bottle tubing|iv line|gloves|plastic tubing set)\b/],
+   ['glass',/\b(glass vial|medicine vial|empty glass vial|ampoule|ampule|broken contaminated glass|glassware|contaminated glass|glass bottle)\b/],
+   ['medicine',/\b(expired medicine|discarded medicine|unused medicine|expired tablet|expired capsule|pharmaceutical|medicine waste|drug waste)\b/],
+   ['chemical',/\b(chemical|solvent|laboratory reagent|formalin|disinfectant waste)\b/],
+   ['food',/\b(food waste|leftover food|vegetable peels|fruit peels|kitchen waste|food scraps)\b/],
+   ['paper',/\b(clean paper|office paper|cardboard|clean carton|uncontaminated packaging)\b/]
+  ];
+  k='unknown';
+  for(const [category,pattern] of rules){if(pattern.test(desc)){k=category;break;}}
+ }
+ if(!k){show('Please select a waste item or type its name.');return}
+ if(k==='unknown' && desc){
+   show('BioSafe could not confidently match “'+rawDesc+'”. Try a clearer item name (for example: used needle, blood-stained cotton, IV tube, glass vial, expired medicine), or ask the hospital biomedical waste officer. Do not guess the bin.');
+   return;
+ }
+ if(!Number.isInteger(qty)||qty<1){show('Please enter a quantity of at least 1.');return}
+ const r=catalogue[k],photo=$('photo').files[0];
+ $('emptyState').style.display='none';
+ $('result').className='result show';
+ const visualClass = r.cls==='white'?'whitebin':r.cls;
+ const binVisual = r.cls==='warning'
+   ? `<div class="binbox warning"><strong>CHECK</strong><small>STAFF REVIEW</small></div>`
+   : `<div class="binbox ${visualClass}"><strong>${r.bin==='White (translucent)'?'WHITE':r.bin==='General waste stream'||r.bin==='General recyclable stream'?'GENERAL':r.bin.toUpperCase().split(' ')[0]}</strong><small>PLACE IN THIS STREAM</small></div>`;
+ $('result').innerHTML=`<div class="pill">BIO SAFE IDENTIFICATION RESULT</div><div class="binrow">${binVisual}<div class="bin-details"><div class="statusline">RECOMMENDED BIN / WASTE STREAM</div><h3>${escapeHtml(r.bin)}</h3><div class="bin-name">${escapeHtml(r.name)}</div><div class="statusline">Match based on ${desc?'the typed waste description':'the selected item'}</div></div></div><p>${r.why}</p><p><b>Generated at:</b> ${escapeHtml(dept)}${room?' — '+escapeHtml(room):''}</p><p><b>Quantity:</b> ${qty}</p><p><b>Photo attached:</b> ${photo?'Yes (reference only; not AI-analysed)':'No'}</p><div class="notice"><b>Before disposal:</b> Confirm the item and bin with your hospital's approved biomedical waste chart. If the item is mixed, unclear, or not listed, do not guess—ask the biomedical waste officer.</div>`;
+ log.unshift({item:r.name,where:dept+(room?' - '+room:''),bin:r.bin,qty});
+ $('historyRows').innerHTML=log.map(x=>`<tr><td>${escapeHtml(x.item)}</td><td>${escapeHtml(x.where)}</td><td>${escapeHtml(x.bin)}</td><td>${x.qty}</td></tr>`).join('');
+}
+function show(t){$('emptyState').style.display='block';$('result').className='result show';$('result').textContent=t}
+function resetForm(){['item','description','room'].forEach(x=>$(x).value='');$('quantity').value=1;$('photo').value='';$('preview').style.display='none';$('result').className='result';$('emptyState').style.display='block'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script></body></html>
